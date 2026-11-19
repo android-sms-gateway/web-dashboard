@@ -33,7 +33,7 @@ The dashboard proxies the [SMSGate 3rd Party API](https://docs.sms-gate.app/inte
 - Messages: paginated list with filters (state, device, date range), send SMS or MMS with attachments, optionally target a specific device, delivery status timeline
 - Devices: list with online/offline status, Active/Disabled state toggle, end-to-end encryption indicator (E2E vs none) with key rotation version, remove devices
 - Webhooks: create, list, and delete subscriptions for 12 event types (SMS received/sent/delivered/failed, data SMS received, system ping, MMS received/downloaded, and four batch SMS/MMS events); core SMS events are auto-registered while a stream is open
-- API tokens: generate JWT tokens with granular scope selection (15 permission levels), copy and revoke
+- API tokens: generate JWT tokens with granular scope selection (15 permission levels), optional TTL in seconds, copy and revoke
 - Device settings: SIM selection mode, message intervals, retry policy, webhook signing key, encryption passphrase
 - Real-time: live SSE stream with toast notifications for incoming messages and state changes; device status is shown in the Devices list
 - Observability: OpenAPI/Swagger UI at `/api/v1/docs`, Prometheus metrics at `/metrics`, health probes at `/health/live`, `/health/ready`, and `/health/startup`
@@ -77,7 +77,7 @@ Vite serves the SPA at http://localhost:5173.
 
 ### Configuration
 
-Configuration is read from an optional YAML file (`CONFIG_PATH`), then a local `.env` file, then environment variables (later sources win). Nested keys use a `__` separator. See [.env.example](.env.example) for the full annotated reference.
+Configuration is read from an optional YAML file named by `CONFIG_PATH`, then a local `.env` file, then environment variables (later sources win). `CONFIG_PATH` itself must be set in the process environment, not in `.env`. Nested keys use a `__` separator. See [.env.example](.env.example) for the full annotated reference.
 
 | Variable                     | Default                                       | Description                                                                                                                                                                                                                                                          |
 | ---------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
