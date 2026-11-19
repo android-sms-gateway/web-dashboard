@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### New Features
+
+- **Device state toggle** — disable a device to exclude it from message selection, or re-enable it
+
+## [0.6.6] - 2026-11-29
+
+### Bug Fixes
+
+- Gateway errors now include the upstream response message and, for API responses below 500, the upstream HTTP status instead of a generic 502
+
+## [0.6.5] - 2026-11-27
+
 ### Bug Fixes
 
 - Fixed the message detail timeline showing delivery states in an arbitrary order — states are now sorted chronologically by timestamp
