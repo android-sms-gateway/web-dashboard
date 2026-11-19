@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- **API token TTL** — reject malformed, fractional, non-positive, and unsafe TTL values instead of truncating numeric prefixes or fractions; accept blank or a positive safe integer number of seconds
+- **Token creation errors** — show API error detail returned for token-generation failures when available, instead of only a generic failure message
+
+## [0.7.1] - 2026-12-06
+
 ### Maintenance
 
 - Migrated the frontend to SvelteKit 3 — raises the minimum Node.js version to 22.17 and adds `npm run check`
