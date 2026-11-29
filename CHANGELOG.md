@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Maintenance
+
+- Migrated the frontend to SvelteKit 3 — raises the minimum Node.js version to 22.17 and adds `npm run check`
+
+## [0.7.0] - 2026-12-02
+
 ### New Features
 
 - **Device state toggle** — disable a device to exclude it from message selection, or re-enable it

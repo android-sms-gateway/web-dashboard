@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
-	import type { AttachmentDraft } from "$lib/types";
-	import { cn, formatSize } from "$lib/utils";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { Alert, AlertDescription } from "$lib/components/ui/alert/index.js";
+	import type { AttachmentDraft } from "#lib/types.ts";
+	import { cn, formatSize } from "#lib/utils.ts";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Alert, AlertDescription } from "#lib/components/ui/alert/index.js";
 	import { TriangleAlert } from "lucide-svelte";
 	import FileCard from "./FileCard.svelte";
 

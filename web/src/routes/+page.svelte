@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
-	import { stats, trends } from '$lib/api';
-	import { on as onEvent } from '$lib/events.svelte';
+	import { page } from '$app/state';
+	import { stats, trends } from '#lib/api.ts';
+	import { on as onEvent } from '#lib/events.svelte.ts';
 	import { toast } from 'svelte-sonner';
-	import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '$lib/components/ui/card/index.js';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-	import BarChart from '$lib/components/charts/BarChart.svelte';
-	import LineChart from '$lib/components/charts/LineChart.svelte';
-	import ActivityFeed from '$lib/components/feed/ActivityFeed.svelte';
-	import type { Stats, TrendsResponse } from '$lib/types';
+	import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '#lib/components/ui/card/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+	import BarChart from '#lib/components/charts/BarChart.svelte';
+	import LineChart from '#lib/components/charts/LineChart.svelte';
+	import ActivityFeed from '#lib/components/feed/ActivityFeed.svelte';
+	import type { Stats, TrendsResponse } from '#lib/types.ts';
 
 	type Range = 7 | 14 | 30;
 	const RANGES: { value: Range; label: string }[] = [
@@ -121,9 +121,7 @@
 <div class="mx-auto max-w-6xl space-y-6">
 	<div>
 		<h1 class="text-3xl font-bold tracking-tight">Dashboard</h1>
-		<p class="text-muted-foreground">
-			Welcome back, {$page.data.user?.login ?? 'User'}
-		</p>
+		<p class="text-muted-foreground">Welcome back, {page.data.user?.login ?? 'User'}</p>
 	</div>
 
 	<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
