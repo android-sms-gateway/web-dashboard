@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { login } from '$lib/api';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { login } from '#lib/api.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import {
 		Card,
 		CardContent,
@@ -9,9 +9,9 @@
 		CardFooter,
 		CardHeader,
 		CardTitle,
-	} from '$lib/components/ui/card/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Alert, AlertDescription } from '$lib/components/ui/alert/index.js';
+	} from '#lib/components/ui/card/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Alert, AlertDescription } from '#lib/components/ui/alert/index.js';
 
 	let username = $state('');
 	let password = $state('');

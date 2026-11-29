@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { AttachmentDraft } from "$lib/types";
-	import { formatSize } from "$lib/utils";
-	import { Button } from "$lib/components/ui/button/index.js";
+	import type { AttachmentDraft } from "#lib/types.ts";
+	import { formatSize } from "#lib/utils.ts";
+	import { Button } from "#lib/components/ui/button/index.js";
 	import { File as FileIcon, X } from "lucide-svelte";
 
 	interface Props {

@@ -1,27 +1,27 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { goto } from "$app/navigation";
-	import { sendMessage } from "$lib/api";
-	import { dc, loadDevices } from "$lib/device-cache.svelte";
-	import { smsStats } from "$lib/sms";
-	import { Button } from "$lib/components/ui/button/index.js";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { Textarea } from "$lib/components/ui/textarea/index.js";
+	import { sendMessage } from "#lib/api.ts";
+	import { dc, loadDevices } from "#lib/device-cache.svelte.ts";
+	import { smsStats } from "#lib/sms.ts";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Textarea } from "#lib/components/ui/textarea/index.js";
 	import {
 		Card,
 		CardContent,
 		CardHeader,
 		CardTitle,
-	} from "$lib/components/ui/card/index.js";
-	import { Alert, AlertDescription } from "$lib/components/ui/alert/index.js";
+	} from "#lib/components/ui/card/index.js";
+	import { Alert, AlertDescription } from "#lib/components/ui/alert/index.js";
 	import {
 		Tabs,
 		TabsList,
 		TabsTrigger,
-	} from "$lib/components/ui/tabs/index.js";
-	import AttachmentUploader from "$lib/components/messages/AttachmentUploader.svelte";
-	import type { AttachmentDraft, SendMessageRequest } from "$lib/types";
+	} from "#lib/components/ui/tabs/index.js";
+	import AttachmentUploader from "#lib/components/messages/AttachmentUploader.svelte";
+	import type { AttachmentDraft, SendMessageRequest } from "#lib/types.ts";
 
 	let phones = $state("");
 	let text = $state("");

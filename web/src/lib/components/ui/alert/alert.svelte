@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 	import { cva, type VariantProps } from 'class-variance-authority';
 
 	const alertVariants = cva(

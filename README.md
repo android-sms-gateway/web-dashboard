@@ -50,7 +50,7 @@ The dashboard proxies the [SMSGate 3rd Party API](https://docs.sms-gate.app/inte
 ## 📦 Prerequisites
 
 - Go 1.26+
-- Node.js 20.19+ or 22.12+ (frontend build)
+- Node.js 22.17+ within 22.x, 24.x, or 26+ (frontend build)
 - [swag](https://github.com/swaggo/swag) CLI (`go install github.com/swaggo/swag/cmd/swag@latest`) — required by `go generate`, which `make air` and `make build` run
 - Optional: [air](https://github.com/air-verse/air) for live reload (`go install github.com/air-verse/air@latest`), `golangci-lint`
 
