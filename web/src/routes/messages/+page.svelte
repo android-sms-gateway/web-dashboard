@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { goto } from "$app/navigation";
-	import { listMessages } from "$lib/api";
-	import { loadDevices } from "$lib/device-cache.svelte";
-	import { dc } from "$lib/device-cache.svelte";
-	import { stateBadgeVariant } from "$lib/utils";
-	import { Button } from "$lib/components/ui/button/index.js";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Label } from "$lib/components/ui/label/index.js";
+	import { listMessages } from "#lib/api.ts";
+	import { loadDevices } from "#lib/device-cache.svelte.ts";
+	import { dc } from "#lib/device-cache.svelte.ts";
+	import { stateBadgeVariant } from "#lib/utils.ts";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
 	import {
 		Table,
 		Thead,
@@ -15,10 +15,10 @@
 		Tr,
 		Th,
 		Td,
-	} from "$lib/components/ui/table/index.js";
-	import { Badge } from "$lib/components/ui/badge/index.js";
-	import { Skeleton } from "$lib/components/ui/skeleton/index.js";
-	import type { MessageListItem } from "$lib/types";
+	} from "#lib/components/ui/table/index.js";
+	import { Badge } from "#lib/components/ui/badge/index.js";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.js";
+	import type { MessageListItem } from "#lib/types.ts";
 
 	let messages = $state<MessageListItem[]>([]);
 	let total = $state(0);

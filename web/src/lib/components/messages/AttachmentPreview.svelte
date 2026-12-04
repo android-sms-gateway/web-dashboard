@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { OutgoingAttachment } from "$lib/types";
-	import { formatSize } from "$lib/utils";
+	import type { OutgoingAttachment } from "#lib/types.ts";
+	import { formatSize } from "#lib/utils.ts";
 	import { File as FileIcon } from "lucide-svelte";
 
 	interface Props {

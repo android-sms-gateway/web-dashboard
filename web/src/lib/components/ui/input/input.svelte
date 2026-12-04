@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 
 	interface Props {
 		class?: string;
-		value?: string;
+		value?: string | number;
 	}
 
 	let {
 		class: className,
 		value = $bindable(),
 		...rest
-	}: Props & import('svelte').HTMLInputAttributes = $props();
+	}: Props & import('svelte/elements').HTMLInputAttributes = $props();
 </script>
 
 <input

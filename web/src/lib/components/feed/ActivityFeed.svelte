@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { listMessages } from '$lib/api';
-	import { on as onEvent } from '$lib/events.svelte';
-	import { stateBadgeVariant } from '$lib/utils';
-	import type { MessageListItem, MessageReceivedPayload, MessageStateChangedPayload } from '$lib/types';
-	import { Badge } from '$lib/components/ui/badge/index.js';
-	import { Skeleton } from '$lib/components/ui/skeleton/index.js';
+	import { listMessages } from '#lib/api.ts';
+	import { on as onEvent } from '#lib/events.svelte.ts';
+	import { stateBadgeVariant } from '#lib/utils.ts';
+	import type { MessageListItem, MessageReceivedPayload, MessageStateChangedPayload } from '#lib/types.ts';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 
 	const MAX_ITEMS = 50;
 	const SEED_LIMIT = 20;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { logout } from '$lib/api';
+	import { logout } from '#lib/api.ts';
 
 	onMount(async () => {
 		try {
@@ -9,7 +9,7 @@
 		} catch {
 			// Server session may already be gone
 		}
-		goto('/login', { replaceState: true });
+		goto('/login', { replace: true });
 	});
 </script>
 

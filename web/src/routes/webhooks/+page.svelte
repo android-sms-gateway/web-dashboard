@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { listWebhooks, createWebhook, deleteWebhook } from "$lib/api";
-	import { loadDevices, dc } from "$lib/device-cache.svelte";
-	import { Button } from "$lib/components/ui/button/index.js";
-	import { Input } from "$lib/components/ui/input/index.js";
-	import { Label } from "$lib/components/ui/label/index.js";
-	import { Badge } from "$lib/components/ui/badge/index.js";
-	import { Skeleton } from "$lib/components/ui/skeleton/index.js";
+	import { listWebhooks, createWebhook, deleteWebhook } from "#lib/api.ts";
+	import { loadDevices, dc } from "#lib/device-cache.svelte.ts";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { Input } from "#lib/components/ui/input/index.js";
+	import { Label } from "#lib/components/ui/label/index.js";
+	import { Badge } from "#lib/components/ui/badge/index.js";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.js";
 	import {
 		Table,
 		Thead,
@@ -14,17 +14,17 @@
 		Tr,
 		Th,
 		Td,
-	} from "$lib/components/ui/table/index.js";
+	} from "#lib/components/ui/table/index.js";
 	import {
 		Card,
 		CardContent,
 		CardHeader,
 		CardTitle,
-	} from "$lib/components/ui/card/index.js";
-	import { Alert, AlertDescription } from "$lib/components/ui/alert/index.js";
-	import Dialog from "$lib/components/ui/dialog/dialog.svelte";
+	} from "#lib/components/ui/card/index.js";
+	import { Alert, AlertDescription } from "#lib/components/ui/alert/index.js";
+	import Dialog from "#lib/components/ui/dialog/dialog.svelte";
 	import { toast } from "svelte-sonner";
-	import type { Webhook } from "$lib/types";
+	import type { Webhook } from "#lib/types.ts";
 
 	type View = "list" | "create";
 	let view = $state<View>("list");

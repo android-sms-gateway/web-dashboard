@@ -1,6 +1,17 @@
+<script module lang="ts">
+	export type ButtonVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
+	export type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
+	export type ButtonProps = {
+		variant?: ButtonVariant;
+		size?: ButtonSize;
+		class?: string;
+		children?: import('svelte').Snippet;
+	} & import('svelte/elements').HTMLButtonAttributes;
+</script>
+
 <script lang="ts">
-	import { cn } from '$lib/utils';
-	import { cva, type VariantProps } from 'class-variance-authority';
+	import { cn } from '#lib/utils.ts';
+	import { cva } from 'class-variance-authority';
 
 	const buttonVariants = cva(
 		'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
@@ -31,20 +42,13 @@
 		},
 	);
 
-	interface Props extends VariantProps<typeof buttonVariants> {
-		variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
-		size?: 'default' | 'sm' | 'lg' | 'icon';
-		class?: string;
-		children?: import('svelte').Snippet;
-	}
-
 	let {
 		variant = 'default',
 		size = 'default',
 		class: className,
 		children,
 		...rest
-	}: Props & import('svelte').HTMLButtonAttributes = $props();
+	}: ButtonProps = $props();
 </script>
 
 <button class={cn(buttonVariants({ variant, size }), className)} {...rest}>

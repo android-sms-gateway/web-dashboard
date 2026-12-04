@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/utils';
+	import { cn } from '#lib/utils.ts';
 
 	interface Props {
 		class?: string;
@@ -10,7 +10,7 @@
 		class: className,
 		value = $bindable(''),
 		...rest
-	}: Props & import('svelte').HTMLTextareaAttributes = $props();
+	}: Props & import('svelte/elements').HTMLTextareaAttributes = $props();
 </script>
 
 <textarea

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { createToken, revokeToken } from '$lib/api';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card/index.js';
-	import { Alert, AlertDescription } from '$lib/components/ui/alert/index.js';
-	import Dialog from '$lib/components/ui/dialog/dialog.svelte';
+	import { createToken, revokeToken } from '#lib/api.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { Card, CardContent, CardHeader, CardTitle } from '#lib/components/ui/card/index.js';
+	import { Alert, AlertDescription } from '#lib/components/ui/alert/index.js';
+	import Dialog from '#lib/components/ui/dialog/dialog.svelte';
 	import { toast } from 'svelte-sonner';
-	import type { CreateTokenResponse } from '$lib/types';
+	import type { CreateTokenResponse } from '#lib/types.ts';
 
 	type View = 'create' | 'result';
 	let view = $state<View>('create');

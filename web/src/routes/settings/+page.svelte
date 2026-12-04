@@ -1,22 +1,31 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorMessage, getSettings, updateSettings } from '$lib/api';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { Label } from '$lib/components/ui/label/index.js';
-	import { Skeleton } from '$lib/components/ui/skeleton/index.js';
-	import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card/index.js';
-	import { Tabs, TabsList, TabsTrigger, TabsContent } from '$lib/components/ui/tabs/index.js';
-	import { Alert, AlertDescription } from '$lib/components/ui/alert/index.js';
+	import { errorMessage, getSettings, updateSettings } from '#lib/api.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
+	import { Card, CardContent, CardHeader, CardTitle } from '#lib/components/ui/card/index.js';
+	import { Tabs, TabsList, TabsTrigger, TabsContent } from '#lib/components/ui/tabs/index.js';
+	import { Alert, AlertDescription } from '#lib/components/ui/alert/index.js';
 	import { toast } from 'svelte-sonner';
-	import type { DeviceSettings } from '$lib/types';
+	import type { DeviceSettings } from '#lib/types.ts';
 
 	let activeTab = $state('messages');
 	let loading = $state(true);
 	let saving = $state(false);
 	let error = $state('');
 
-	function emptyForm(): DeviceSettings {
+	type SettingsForm = {
+		messages: NonNullable<DeviceSettings['messages']>;
+		ping: NonNullable<DeviceSettings['ping']>;
+		logs: NonNullable<DeviceSettings['logs']>;
+		webhooks: NonNullable<DeviceSettings['webhooks']>;
+		gateway: NonNullable<DeviceSettings['gateway']>;
+		encryption: NonNullable<DeviceSettings['encryption']>;
+	};
+
+	function emptyForm(): SettingsForm {
 		return {
 			messages: {},
 			ping: {},
@@ -27,7 +36,7 @@
 		};
 	}
 
-	let form: DeviceSettings = $state(emptyForm());
+	let form: SettingsForm = $state(emptyForm());
 
 	onMount(load);
 
@@ -45,14 +54,16 @@
 		}
 	}
 
-	function mergeNested(target: Record<string, unknown>, source: Record<string, unknown>) {
-		for (const key of Object.keys(source)) {
-			const val = source[key];
+	function mergeNested(target: object, source: object) {
+		const t = target as Record<string, unknown>;
+		const s = source as Record<string, unknown>;
+		for (const key of Object.keys(s)) {
+			const val = s[key];
 			if (val !== null && val !== undefined && typeof val === 'object' && !Array.isArray(val)) {
-				if (!target[key] || typeof target[key] !== 'object') target[key] = {};
-				mergeNested(target[key] as Record<string, unknown>, val as Record<string, unknown>);
+				if (!t[key] || typeof t[key] !== 'object') t[key] = {};
+				mergeNested(t[key] as object, val as object);
 			} else {
-				target[key] = val;
+				t[key] = val;
 			}
 		}
 	}
