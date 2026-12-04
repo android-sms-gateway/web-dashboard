@@ -65,7 +65,7 @@ func (q messageListQuery) toOptions() smsgateway.ListMessagesOptions {
 		State:          q.State,
 		DeviceID:       q.DeviceID,
 		IncludeContent: new(true),
-		Sort:           lo.ToPtr(smsgateway.CreatedAtDescending),
+		Sort:           new(smsgateway.CreatedAtDescending),
 		DatePeriodOptions: smsgateway.DatePeriodOptions{
 			From: q.From,
 			To:   q.To,
