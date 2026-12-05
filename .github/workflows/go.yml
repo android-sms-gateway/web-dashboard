@@ -41,7 +41,21 @@ jobs:
         with:
           go-version: stable
 
-      # step 3: run golangci-lint
+      # step 3: set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # step 4: install swag CLI
+      - name: Install swag CLI
+        run: go install github.com/swaggo/swag/cmd/swag@v1.16.6
+
+      # step 5: run code generation
+      - name: Run code generation
+        run: go generate ./...
+
+      # step 6: run golangci-lint
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v8
         with:
@@ -66,11 +80,25 @@ jobs:
       - name: Install all Go dependencies
         run: go mod download
 
-      # step 4: run test
+      # step 4: set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # step 5: install swag CLI
+      - name: Install swag CLI
+        run: go install github.com/swaggo/swag/cmd/swag@v1.16.6
+
+      # step 6: run code generation
+      - name: Run code generation
+        run: go generate ./...
+
+      # step 7: run test
       - name: Run coverage
         run: go test -race -shuffle=on -count=1 -covermode=atomic -coverpkg=./... -coverprofile=coverage.out ./...
 
-      # step 5: upload coverage
+      # step 8: upload coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
@@ -97,7 +125,21 @@ jobs:
       - name: Install all Go dependencies
         run: go mod download
 
-      # step 4: restore previous benchmark history (if exists)
+      # step 4: set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # step 5: install swag CLI
+      - name: Install swag CLI
+        run: go install github.com/swaggo/swag/cmd/swag@v1.16.6
+
+      # step 6: run code generation
+      - name: Run code generation
+        run: go generate ./...
+
+      # step 7: restore previous benchmark history (if exists)
       - name: Restore benchmark history
         id: benchmark-cache
         uses: actions/cache/restore@v4
@@ -107,12 +149,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-benchmark-
 
-      # step 5: run benchmark
+      # step 8: run benchmark
       - name: Run benchmarks
         run: go test -run=^$ -bench=. -benchmem ./... | tee benchmark.txt
         shell: bash
 
-      # step 6: detect whether the run produced any benchmark at all
+      # step 9: detect whether the run produced any benchmark at all
       - name: Check for benchmark results
         id: bench
         run: |
@@ -122,7 +164,7 @@ jobs:
             echo "has=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # step 7: upload benchmark (skipped while the repo has no benchmarks)
+      # step 10: upload benchmark (skipped while the repo has no benchmarks)
       - name: Upload benchmark results
         if: steps.bench.outputs.has == 'true'
         uses: benchmark-action/github-action-benchmark@v1
@@ -136,7 +178,7 @@ jobs:
           # Workflow will fail when an alert happens
           fail-on-alert: true
 
-      # step 8: persist updated benchmark history
+      # step 11: persist updated benchmark history
       - name: Save benchmark history
         if: always()
         uses: actions/cache/save@v4
