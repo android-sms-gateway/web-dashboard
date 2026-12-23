@@ -22,6 +22,10 @@ func eventMapping() map[string]events.EventType {
 		"sms:sent":          events.EventMessageStateChanged,
 		"sms:delivered":     events.EventMessageStateChanged,
 		"sms:failed":        events.EventMessageStateChanged,
+		"message:sent":      events.EventMessageStateChanged,
+		"message:delivered": events.EventMessageStateChanged,
+		"message:failed":    events.EventMessageStateChanged,
+		"message:cancelled": events.EventMessageStateChanged,
 		"sms:data-received": events.EventMessageReceived,
 		"mms:received":      events.EventMessageReceived,
 		"mms:downloaded":    events.EventMessageReceived,
@@ -31,9 +35,13 @@ func eventMapping() map[string]events.EventType {
 
 func eventState(sourceEvent string) (string, bool) {
 	state, ok := map[string]string{
-		"sms:sent":      string(smsgateway.ProcessingStateSent),
-		"sms:delivered": string(smsgateway.ProcessingStateDelivered),
-		"sms:failed":    string(smsgateway.ProcessingStateFailed),
+		"sms:sent":          string(smsgateway.ProcessingStateSent),
+		"sms:delivered":     string(smsgateway.ProcessingStateDelivered),
+		"sms:failed":        string(smsgateway.ProcessingStateFailed),
+		"message:sent":      string(smsgateway.ProcessingStateSent),
+		"message:delivered": string(smsgateway.ProcessingStateDelivered),
+		"message:failed":    string(smsgateway.ProcessingStateFailed),
+		"message:cancelled": string(smsgateway.ProcessingStateCancelled),
 	}[sourceEvent]
 
 	return state, ok
