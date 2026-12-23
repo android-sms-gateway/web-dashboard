@@ -149,6 +149,10 @@ func TestCallbackMessageStateChanged(t *testing.T) {
 		{event: "sms:sent", wantState: "Sent"},
 		{event: "sms:delivered", wantState: "Delivered"},
 		{event: "sms:failed", wantState: "Failed"},
+		{event: "message:sent", wantState: "Sent"},
+		{event: "message:delivered", wantState: "Delivered"},
+		{event: "message:failed", wantState: "Failed"},
+		{event: "message:cancelled", wantState: "Cancelled"},
 	}
 
 	for _, tc := range cases {
