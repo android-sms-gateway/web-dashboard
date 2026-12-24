@@ -56,6 +56,7 @@
 	}
 
 	function onStateChanged(payload: MessageStateChangedPayload) {
+		if (!payload.messageId) return;
 		const idx = items.findIndex((i) => i.id === payload.messageId);
 		if (idx >= 0) {
 			items[idx].state = payload.state;
