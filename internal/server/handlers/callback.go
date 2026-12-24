@@ -53,6 +53,9 @@ func injectState(sourceEvent string, payload json.RawMessage) (json.RawMessage, 
 		if err := json.Unmarshal(payload, &data); err != nil {
 			return nil, errInvalidJSON
 		}
+		if data == nil {
+			data = make(map[string]any)
+		}
 	}
 
 	state, ok := eventState(sourceEvent)
