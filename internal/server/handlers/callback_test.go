@@ -269,6 +269,33 @@ func TestCallbackUnknownEvent(t *testing.T) {
 	}
 }
 
+func TestCallbackNullPayload(t *testing.T) {
+	t.Parallel()
+
+	appURL := newCallbackServer(t)
+	frames := openStream(t, appURL)
+
+	resp := postCallback(t, appURL, `{"event":"message:sent","payload":null}`)
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want 200", resp.StatusCode)
+	}
+
+	got := nextEvent(t, frames)
+	if got.Type != events.EventMessageStateChanged {
+		t.Errorf("type = %q, want %q", got.Type, events.EventMessageStateChanged)
+	}
+
+	var payload struct {
+		State string `json:"state"`
+	}
+	if err := json.Unmarshal(got.Payload, &payload); err != nil {
+		t.Fatalf("failed to decode payload: %v", err)
+	}
+	if payload.State != "Sent" {
+		t.Errorf("state = %q, want %q", payload.State, "Sent")
+	}
+}
+
 func TestCallbackInvalidPayload(t *testing.T) {
 	t.Parallel()
 
