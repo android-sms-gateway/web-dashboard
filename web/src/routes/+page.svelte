@@ -64,6 +64,7 @@
 		});
 
 		const unsubState = onEvent('message.state_changed', (e) => {
+			if (!e.payload.messageId) return;
 			toast.info(`Message ${e.payload.messageId} → ${e.payload.state}`);
 		});
 
