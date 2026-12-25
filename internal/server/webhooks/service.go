@@ -15,12 +15,19 @@ import (
 const operationTimeout = 10 * time.Second
 const webhookPrefix = "web-dashboard-"
 
+// Legacy sms:* names are literals because client-go marks the WebhookEventSms*
+// constants deprecated (strategy B: dual-emission keeps legacy consumers working).
+// Only the legacy family is subscribed: the gateway dual-emits sms:* and
+// message:* for the same transition, and subscribing to both would deliver
+// duplicate state-change notifications. Migrating the subscription to
+// message:* is tracked separately.
+//
 //nolint:gochecknoglobals // single source of truth for auto-registered events
 var registeredEvents = []smsgateway.WebhookEvent{
 	smsgateway.WebhookEventSmsReceived,
-	smsgateway.WebhookEventSmsSent,
-	smsgateway.WebhookEventSmsDelivered,
-	smsgateway.WebhookEventSmsFailed,
+	"sms:sent",
+	"sms:delivered",
+	"sms:failed",
 }
 
 type Service struct {
