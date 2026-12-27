@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### New Features
+
+#### Webhooks
+
+- **Unified `message:*` webhook events** — the dashboard now maps the `message:sent`, `message:delivered`, `message:failed`, and `message:cancelled` gateway events to live message state-change notifications (toasts and activity feed updates), and accepts `null` event payloads without failing
+  - The four new event types also appear in the OpenAPI webhook event enum; auto-registration while a stream is open still subscribes to the legacy `sms:*` names to avoid duplicate notifications
+
+### Bug Fixes
+
+- Fixed state-change notifications being shown for events without a message ID — they are now ignored instead of rendering an empty toast or feed entry
+
+## [0.7.4] - 2026-12-13
+
+### Maintenance
+
+- Synced GitHub Actions workflows and Makefile tooling with upstream (no user-facing changes)
+
+## [0.7.3] - 2026-12-10
+
 ### Bug Fixes
 
 - **API token TTL** — reject malformed, fractional, non-positive, and unsafe TTL values instead of truncating numeric prefixes or fractions; accept blank or a positive safe integer number of seconds

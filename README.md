@@ -32,7 +32,7 @@ The dashboard proxies the [SMSGate 3rd Party API](https://docs.sms-gate.app/inte
 - Dashboard: aggregated statistics (devices online/active/total, messages sent/pending/failed), 7/14/30-day trend charts, live activity feed
 - Messages: paginated list with filters (state, device, date range), send SMS or MMS with attachments, optionally target a specific device, delivery status timeline
 - Devices: list with online/offline status, Active/Disabled state toggle, end-to-end encryption indicator (E2E vs none) with key rotation version, remove devices
-- Webhooks: create, list, and delete subscriptions for 12 event types (SMS received/sent/delivered/failed, data SMS received, system ping, MMS received/downloaded, and four batch SMS/MMS events); core SMS events are auto-registered while a stream is open
+- Webhooks: create, list, and delete subscriptions for 16 event types (SMS received/sent/delivered/failed, data SMS received, system ping, MMS received/downloaded, four batch SMS/MMS events, and the message sent/delivered/failed/cancelled events); core SMS events are auto-registered while a stream is open, and incoming `message:*` events are mapped to the live activity feed
 - API tokens: generate JWT tokens with granular scope selection (15 permission levels), optional TTL in seconds, copy and revoke
 - Device settings: SIM selection mode, message intervals, retry policy, webhook signing key, encryption passphrase
 - Real-time: live SSE stream with toast notifications for incoming messages and state changes; device status is shown in the Devices list
